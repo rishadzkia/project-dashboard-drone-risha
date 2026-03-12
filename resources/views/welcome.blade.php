@@ -15,7 +15,7 @@
 </head>
 <body class="p-4 md:p-8 font-sans text-white">
 
-    <div class="max-w-7xl mx-auto">
+    <div class="max-w-7xl mx-auto"> 
         <header class="flex flex-col md:flex-row justify-between items-center bg-[#283593] p-4 rounded-xl mb-6 shadow-2xl border border-blue-700/50">
             <div class="flex items-center gap-4">
                 <div class="bg-blue-500 p-3 rounded-xl shadow-inner">
@@ -47,7 +47,7 @@
                     <h2 class="text-lg font-semibold flex items-center gap-2">
                         <i class="fas fa-wave-square text-blue-400 text-sm"></i> Status Monitoring
                     </h2>
-                    <p class="text-xs text-blue-200/60">Real-time sensor data (pH + Turbidity + TDS)</p>
+                    <p class="text-xs text-blue-200/60">Real-time sensor data (pH + Turbidity + Ds18B20)</p>
                 </div>
                 <div class="flex items-center gap-2 bg-green-500/20 px-3 py-1 rounded-full border border-green-500/50">
                     <span class="w-2 h-2 bg-green-400 rounded-full animate-ping"></span>
@@ -71,7 +71,7 @@
                 <div class="glass-card p-6 rounded-2xl border-t-4 border-blue-400 relative">
                     <span class="absolute top-3 right-3 text-blue-400 text-[10px]">●</span>
                     <div class="text-4xl font-bold mb-1">450</div>
-                    <div class="text-xs font-medium text-blue-100">TDS (Total Dissolved Solids)</div>
+                    <div class="text-xs font-medium text-blue-100">Ds18B20</div>
                     <div class="text-[9px] text-blue-300 mt-2">Optimal: < 500 ppm</div>
                 </div>
             </div>
@@ -90,7 +90,7 @@
                     <i class="fas fa-flask text-white text-xl"></i>
                 </div>
                 <p class="text-gray-400 text-[10px] font-bold uppercase tracking-widest">Keasaman Air</p>
-                <h4 class="text-2xl font-black text-gray-800">7.2 <span class="text-sm font-normal text-gray-400 ml-1 text-blue-600">pH</span></h4>
+                <h4 class="text-2xl font-black text-gray-800">   {{ $sensor['pH'] ?? '-' }} <span class="text-sm font-normal text-gray-400 ml-1 text-blue-600">pH</span></h4>
             </div>
 
             <div class="bg-white rounded-2xl p-6 shadow-lg flex flex-col relative border-b-4 border-orange-100">
@@ -98,7 +98,7 @@
                     <i class="fas fa-eye-slash text-white text-xl"></i>
                 </div>
                 <p class="text-gray-400 text-[10px] font-bold uppercase tracking-widest">Kekeruhan</p>
-                <h4 class="text-2xl font-black text-gray-800">10.4 <span class="text-sm font-normal text-gray-400 ml-1 text-orange-500">NTU</span></h4>
+                <h4 class="text-2xl font-black text-gray-800">{{ $sensor['Turbidity'] ?? '-' }}<span class="text-sm font-normal text-gray-400 ml-1 text-orange-500">NTU</span></h4>
             </div>
 
             <div class="bg-white rounded-2xl p-6 shadow-lg flex flex-col relative">
@@ -172,7 +172,7 @@
                         tension: 0.3
                     },
                     {
-                        label: 'TDS (ppm)',
+                        label: 'Ds12B20 (ppm)',
                         data: [440, 445, 450, 448, 452, 450],
                         borderColor: '#06b6d4', // Cyan
                         backgroundColor: '#06b6d4',
